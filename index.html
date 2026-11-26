@@ -1,321 +1,184 @@
 <!DOCTYPE html>
-
 <html lang="cs">
-
 <head>
-
   <script src='//libtl.com/sdk.js' data-zone='10860315' data-sdk='show_10860315'></script>
-
   <meta charset="UTF-8" />
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-
   <title>Crypto Miner Empire</title>
-
   <!-- Build: Crypto Miner Empire v2 - Auto Global / 19 cryptos / no offline earnings / no music -->
-
   <style>
-
     * {
-
       box-sizing: border-box;
-
       -webkit-tap-highlight-color: transparent;
-
     }
 
     html, body {
-
       margin: 0;
-
       padding: 0;
-
       background: #020617;
-
       font-family: Arial, sans-serif;
-
       color: white;
-
       overflow: hidden;
-
       height: 100%;
-
     }
 
     body {
-
       display: flex;
-
       justify-content: center;
-
     }
 
     .app-shell {
-
       width: 100%;
-
       max-width: 430px;
-
       height: 100vh;
-
       overflow: hidden;
-
       position: relative;
-
       background:
-
         radial-gradient(circle at 20% 10%, rgba(168, 85, 247, 0.18), transparent 30%),
-
         radial-gradient(circle at 80% 90%, rgba(59, 130, 246, 0.16), transparent 30%),
-
         linear-gradient(180deg, #06111f 0%, #08152a 35%, #0a1730 100%);
-
     }
 
     .topbar {
-
       height: 58px;
-
       padding: 10px 14px 8px;
-
       background: rgba(13, 18, 32, 0.94);
-
       border-bottom: 1px solid rgba(255,255,255,0.06);
-
       text-align: center;
-
       position: sticky;
-
       top: 0;
-
       z-index: 80;
-
       backdrop-filter: blur(10px);
-
     }
 
     .topbar-title {
-
       font-size: 17px;
-
       font-weight: bold;
-
       line-height: 1.15;
-
     }
 
     .topbar-sub {
-
       font-size: 12px;
-
       opacity: 0.72;
-
       margin-top: 2px;
-
     }
 
     .screen {
-
       display: none;
-
       height: calc(100vh - 58px);
-
       overflow-y: auto;
-
       padding-bottom: 86px;
-
       position: relative;
-
     }
 
     .screen.active {
-
       display: block;
-
     }
 
     .screen-inner {
-
       padding: 12px 14px 0;
-
       position: relative;
-
     }
 
     .card {
-
       background: rgba(16, 22, 38, 0.95);
-
       border: 1px solid rgba(255,255,255,0.06);
-
       border-radius: 18px;
-
       padding: 14px;
-
       margin-bottom: 12px;
-
       box-shadow: inset 0 0 20px rgba(255,255,255,0.015);
-
     }
 
     .label {
-
       display: block;
-
       margin-bottom: 8px;
-
       font-size: 14px;
-
       opacity: 0.9;
-
     }
 
     .input {
-
       width: 100%;
-
       padding: 14px;
-
       border: none;
-
       border-radius: 14px;
-
       background: #0b1220;
-
       color: white;
-
       font-size: 16px;
-
       margin-bottom: 12px;
-
       outline: none;
-
     }
 
     .btn {
-
       width: 100%;
-
       border: none;
-
       border-radius: 14px;
-
       padding: 14px;
-
       color: white;
-
       font-size: 15px;
-
       font-weight: bold;
-
       cursor: pointer;
-
     }
 
     .btn-small {
-
       width: auto;
-
       padding: 10px 12px;
-
       font-size: 13px;
-
       border-radius: 10px;
-
     }
 
     .btn-purple { background: linear-gradient(180deg, #a855f7, #7c3aed); }
-
     .btn-blue { background: linear-gradient(180deg, #3b82f6, #2563eb); }
-
     .btn-green { background: linear-gradient(180deg, #22c55e, #16a34a); }
-
     .btn-yellow { background: linear-gradient(180deg, #f59e0b, #d97706); }
-
     .btn-red { background: linear-gradient(180deg, #ef4444, #dc2626); }
-
     .btn-pink { background: linear-gradient(180deg, #ec4899, #db2777); }
-
     .btn-gray { background: linear-gradient(180deg, #64748b, #475569); }
 
     .small {
-
       font-size: 13px;
-
       line-height: 1.58;
-
       opacity: 0.88;
-
     }
 
     .login-logo {
-
       width: 108px;
-
       height: 108px;
-
       border-radius: 50%;
-
       margin: 18px auto 14px;
-
       display: flex;
-
       align-items: center;
-
       justify-content: center;
-
       background: radial-gradient(circle, #d8b4fe, #7c3aed);
-
       box-shadow: 0 0 32px rgba(124, 58, 237, 0.68);
-
       overflow: hidden;
-
       font-size: 32px;
-
       font-weight: bold;
-
     }
 
     .login-logo img {
-
       width: 76%;
-
       height: 76%;
-
       object-fit: contain;
-
     }
 
     .login-title {
-
       text-align: center;
-
       font-size: 28px;
-
       font-weight: bold;
-
       margin-bottom: 6px;
-
     }
 
     .login-sub {
-
       text-align: center;
-
       opacity: 0.76;
-
       margin-bottom: 18px;
-
     }
 
     .page-title {
-
       text-align: center;
-
       font-size: 18px;
-
       font-weight: bold;
-            margin-top: 6px;
+      margin-top: 6px;
       margin-bottom: 3px;
     }
 
@@ -395,7 +258,7 @@
       border: 4px solid rgba(255,255,255,0.16);
       box-shadow:
         0 0 0 8px rgba(168,85,247,0.06),
-                0 0 35px rgba(124,58,237,0.62),
+        0 0 35px rgba(124,58,237,0.62),
         inset 0 0 22px rgba(255,255,255,0.14);
       cursor: pointer;
       user-select: none;
@@ -475,7 +338,7 @@
 
     .achievement-item-title,
     .shop-item-title,
-        .bonus-item-title,
+    .bonus-item-title,
     .profile-item-title {
       font-size: 14px;
       font-weight: bold;
@@ -552,7 +415,10 @@
       background: linear-gradient(180deg, #d7dde7 0%, #aab4c4 100%);
       border-radius: 22px;
       padding: 10px;
-      box-shadow: inset 0 0 10px rgba(255,255,255,0.2), 0 6px 18px rgba(    .crypto-machine.locked {
+      box-shadow: inset 0 0 10px rgba(255,255,255,0.2), 0 6px 18px rgba(0,0,0,0.22);
+    }
+
+    .crypto-machine.locked {
       filter: grayscale(0.55);
       opacity: 0.72;
     }
@@ -632,7 +498,7 @@
       font-weight: bold;
       line-height: 1.1;
       margin-bottom: 6px;
-          }
+    }
 
     .crypto-desc-small {
       font-size: 12px;
@@ -712,7 +578,8 @@
     .panel.active {
       display: block;
     }
-        .shop-tabs {
+
+    .shop-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
@@ -791,7 +658,7 @@
 
     .nav {
       position: fixed;
-            bottom: 0;
+      bottom: 0;
       width: 100%;
       max-width: 430px;
       background: rgba(12, 18, 34, 0.96);
@@ -871,7 +738,7 @@
       width: 52px;
       height: 52px;
       border-radius: 50%;
-            display: flex;
+      display: flex;
       align-items: center;
       justify-content: center;
       font-size: 28px;
@@ -950,7 +817,88 @@
       font-size: 11px;
       opacity: 0.75;
       margin-top: 2px;
-    }      </div>
+    }
+
+    .pig-item-price {
+      font-size: 13px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .pig-item-stats {
+      font-size: 12px;
+      opacity: 0.9;
+      line-height: 1.55;
+      margin-bottom: 8px;
+    }
+
+    .pig-item-progress {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .pig-item-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .pig-item-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pig-item-actions .btn-small {
+      flex: 1;
+      min-width: 110px;
+    }
+
+
+    .global-stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0; }
+    .global-stat { background:rgba(59,130,246,.12); border:1px solid rgba(147,197,253,.16); border-radius:14px; padding:12px; text-align:center; }
+    .global-stat-label { font-size:11px; opacity:.72; }
+    .global-stat-value { font-size:20px; font-weight:800; margin-top:5px; }
+    .global-vehicle { background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:12px; margin:9px 0; }
+    .global-note { font-size:11px; opacity:.7; line-height:1.45; margin-top:8px; }
+    .global-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .global-actions .btn { padding:11px 6px; font-size:12px; }
+
+    .mission-done {
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="topbar">
+      <div class="topbar-title">Crypto Miner Empire</div>
+      <div class="topbar-sub">miniaplikace</div>
+    </div>
+
+    <div class="screen active" id="loginScreen">
+      <div class="screen-inner">
+        <div class="login-logo">
+          <img src="logo.png" alt="Logo" onerror="this.style.display='none';document.getElementById('loginFallback').style.display='block';">
+          <span id="loginFallback">CM</span>
+        </div>
+
+        <div class="login-title">Crypto Miner Empire</div>
+        <div class="login-sub">Přihlášení</div>
+
+        <div class="card">
+          <label class="label">Jméno hráče</label>
+          <input class="input" id="playerNameInput" placeholder="Zadej jméno hráče" />
+          <button class="btn btn-purple" id="startGameBtn">Vstoupit do hry</button>
+          <div class="small" style="margin-top: 12px;">
+            Testovací verze. Těžba běží pouze při otevřené a aktivní hře; po zavření se Coins nepřičítají.
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="screen" id="homeScreen">
@@ -1030,7 +978,7 @@
             <div class="screen-inner">
               <div class="page-title">Auto Global</div>
               <div class="page-sub">Vozový park a automatický příjem • stránka 3/3</div>
-                  <div class="global-stat-grid">
+              <div class="global-stat-grid">
                 <div class="global-stat"><div class="global-stat-label">Příjem za hodinu</div><div class="global-stat-value" id="globalIncomeHourly">0</div></div>
                 <div class="global-stat"><div class="global-stat-label">Vozidla v garáži</div><div class="global-stat-value" id="globalGarageCount">0/5</div></div>
                 <div class="global-stat"><div class="global-stat-label">Úroveň příjmu</div><div class="global-stat-value" id="globalIncomeLevel">x1</div></div>
@@ -1110,7 +1058,7 @@
               <div class="shop-item-title">VIP x2 income na 10s</div>
               <div class="shop-item-desc">Krátký silný boost pro klikací část i kryptoměny.</div>
               <button class="btn btn-gray" id="buyVipBoostBtn">Koupit za 10 VIP Credits</button>
-                </div>
+            </div>
 
             <div class="shop-item">
               <div class="shop-item-title">+100 energy cap bonus</div>
@@ -1190,7 +1138,7 @@
             <div class="bonus-item-desc">Vyžaduje 100 000 Coins. Začneš znovu, ale silnější.</div>
             <button class="btn btn-purple" id="rebirthBtn">Rebirth</button>
           </div>
-            </div>
+        </div>
       </div>
     </div>
 
@@ -1270,7 +1218,7 @@
 
     <div class="nav hidden" id="bottomNav">
       <button class="active" data-target="home">Domů</button>
-          <button data-target="shop">Shop</button>
+      <button data-target="shop">Shop</button>
       <button data-target="bonus">Bonus</button>
       <button data-target="withdraw">Výběr</button>
       <button data-target="profile">Profil</button>
@@ -1350,7 +1298,7 @@
     // Auto Global: lokální herní stav. Pro skutečné účty a bezpečné transakce je nutný server.
     let globalIncomeLevel = 1;
     let globalIncomeUpgradeCost = 2500;
-        let garageCapacity = 5;
+    let garageCapacity = 5;
     let globalBoostUntil = 0;
     let globalVehicles = [];
     const vehicleCatalog = [
@@ -1430,7 +1378,7 @@
         sol: { unlocked: false, rate: 4, cost: 900 },
         xrp: { unlocked: false, rate: 3, cost: 1200 },
         ada: { unlocked: false, rate: 4, cost: 1600 },
-                      trx: { unlocked: false, rate: 5, cost: 2200 },
+        trx: { unlocked: false, rate: 5, cost: 2200 },
         avax: { unlocked: false, rate: 6, cost: 3000 },
         dot: { unlocked: false, rate: 7, cost: 4200 },
         link: { unlocked: false, rate: 8, cost: 5600 },
@@ -1510,7 +1458,8 @@
       if (withdrawAccountInput) withdrawAccountInput.value = "";
       if (withdrawAmountInput) withdrawAmountInput.value = "";
       if (withdrawStatus) withdrawStatus.textContent = "Zatím žádná žádost.";
-            closePigModal();
+
+      closePigModal();
 
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       document.getElementById("loginScreen").classList.add("active");
@@ -1589,7 +1538,7 @@
         dailyMissionDate = data.dailyMissionDate ?? dailyMissionDate;
         missionAdsWatched = data.missionAdsWatched ?? missionAdsWatched;
         missionClicksDone = data.missionClicksDone ?? missionClicksDone;
-                missionCoinsEarned = data.missionCoinsEarned ?? missionCoinsEarned;
+        missionCoinsEarned = data.missionCoinsEarned ?? missionCoinsEarned;
 
         missionAdsClaimed = data.missionAdsClaimed ?? missionAdsClaimed;
         missionClicksClaimed = data.missionClicksClaimed ?? missionClicksClaimed;
@@ -1669,7 +1618,7 @@
 
     function getBoostMultiplier() {
       return Date.now() < boostUntil ? 2 : 1;
-          }
+    }
 
     function getVipMultiplier() {
       return Date.now() < vipBoostUntil ? 2 : 1;
@@ -1749,7 +1698,7 @@
         if (c.type === "coins" && coins >= c.req) canUnlock = true;
 
         if (canUnlock) {
-                    c.unlocked = true;
+          c.unlocked = true;
           saveGame();
         }
 
@@ -1829,7 +1778,7 @@
       box.innerHTML = Object.keys(piggies).map(key => {
         const p = piggies[key];
         const percent = Math.min(100, (p.fill / p.capacity) * 100);
-                return `
+        return `
           <div class="pig-item">
             <div class="pig-item-top">
               <div class="pig-item-left">
@@ -1908,7 +1857,8 @@
     function getGlobalHourly() {
       return Math.floor(getGlobalBaseHourly() * (Date.now() < globalBoostUntil ? 2 : 1));
     }
-          function renderAutoGlobal() {
+
+    function renderAutoGlobal() {
       const list = document.getElementById("globalVehicleList");
       if (!list) return;
       document.getElementById("globalIncomeHourly").textContent = getGlobalHourly().toLocaleString("cs-CZ");
@@ -1988,7 +1938,7 @@
 
       document.getElementById("totalCryptoMined").textContent =
         Math.floor(cryptoData.reduce((sum, c) => sum + c.amount, 0)).toLocaleString("cs-CZ");
-                document.getElementById("totalCryptoPerSec").textContent =
+      document.getElementById("totalCryptoPerSec").textContent =
         getCryptoCoinsPerSec().toLocaleString("cs-CZ");
 
       renderAchievements();
@@ -2068,7 +2018,7 @@
       const left = getAdCooldownLeft(cfg.key, cfg.seconds);
       if (left > 0) {
         alert(`Tahle reklama půjde znovu za ${left} s.`);
-                return;
+        return;
       }
 
       adRunning = true;
@@ -2148,7 +2098,8 @@
     document.querySelectorAll(".nav button").forEach(btn => {
       btn.addEventListener("click", () => setMainScreen(btn.dataset.target));
     });
-                document.querySelectorAll(".shop-tab").forEach(tab => {
+
+    document.querySelectorAll(".shop-tab").forEach(tab => {
       tab.addEventListener("click", () => switchShopGroup(tab.dataset.group));
     });
 
@@ -2227,7 +2178,7 @@
     document.getElementById("buyVipDiamondsBtn").addEventListener("click", () => {
       if (vipCredits < 8) return alert("Nemáš dost VIP Credits.");
       vipCredits -= 8;
-            diamonds += 10;
+      diamonds += 10;
       updateUI();
       saveGame();
     });
@@ -2307,7 +2258,7 @@
       }
 
       prestige += 1;
-            coins = 0;
+      coins = 0;
       diamonds = 0;
       vipCredits = 0;
       level = 1;
@@ -2387,7 +2338,7 @@
     document.getElementById("copyShareBtn").addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(SHARE_LINK);
-                alert("Odkaz zkopírován.");
+        alert("Odkaz zkopírován.");
       } catch {
         alert("Kopírování se nepovedlo.");
       }
@@ -2467,7 +2418,7 @@
     const swipeWrap = document.getElementById("swipeWrap");
     const swipeTrack = document.getElementById("swipeTrack");
     let startX = 0;
-            let deltaX = 0;
+    let deltaX = 0;
 
     function setSwipePage(index) {
       currentPage = Math.max(0, Math.min(2, index));
