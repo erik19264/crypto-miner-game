@@ -1,183 +1,321 @@
 <!DOCTYPE html>
+
 <html lang="cs">
+
 <head>
+
   <script src='//libtl.com/sdk.js' data-zone='10860315' data-sdk='show_10860315'></script>
+
   <meta charset="UTF-8" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
   <title>Crypto Miner Empire</title>
+
+  <!-- Build: Crypto Miner Empire v2 - Auto Global / 19 cryptos / no offline earnings / no music -->
+
   <style>
+
     * {
+
       box-sizing: border-box;
+
       -webkit-tap-highlight-color: transparent;
+
     }
 
     html, body {
+
       margin: 0;
+
       padding: 0;
+
       background: #020617;
+
       font-family: Arial, sans-serif;
+
       color: white;
+
       overflow: hidden;
+
       height: 100%;
+
     }
 
     body {
+
       display: flex;
+
       justify-content: center;
+
     }
 
     .app-shell {
+
       width: 100%;
+
       max-width: 430px;
+
       height: 100vh;
+
       overflow: hidden;
+
       position: relative;
+
       background:
+
         radial-gradient(circle at 20% 10%, rgba(168, 85, 247, 0.18), transparent 30%),
+
         radial-gradient(circle at 80% 90%, rgba(59, 130, 246, 0.16), transparent 30%),
+
         linear-gradient(180deg, #06111f 0%, #08152a 35%, #0a1730 100%);
+
     }
 
     .topbar {
+
       height: 58px;
+
       padding: 10px 14px 8px;
+
       background: rgba(13, 18, 32, 0.94);
+
       border-bottom: 1px solid rgba(255,255,255,0.06);
+
       text-align: center;
+
       position: sticky;
+
       top: 0;
+
       z-index: 80;
+
       backdrop-filter: blur(10px);
+
     }
 
     .topbar-title {
+
       font-size: 17px;
+
       font-weight: bold;
+
       line-height: 1.15;
+
     }
 
     .topbar-sub {
+
       font-size: 12px;
+
       opacity: 0.72;
+
       margin-top: 2px;
+
     }
 
     .screen {
+
       display: none;
+
       height: calc(100vh - 58px);
+
       overflow-y: auto;
+
       padding-bottom: 86px;
+
       position: relative;
+
     }
 
     .screen.active {
+
       display: block;
+
     }
 
     .screen-inner {
+
       padding: 12px 14px 0;
+
       position: relative;
+
     }
 
     .card {
+
       background: rgba(16, 22, 38, 0.95);
+
       border: 1px solid rgba(255,255,255,0.06);
+
       border-radius: 18px;
+
       padding: 14px;
+
       margin-bottom: 12px;
+
       box-shadow: inset 0 0 20px rgba(255,255,255,0.015);
+
     }
 
     .label {
+
       display: block;
+
       margin-bottom: 8px;
+
       font-size: 14px;
+
       opacity: 0.9;
+
     }
 
     .input {
+
       width: 100%;
+
       padding: 14px;
+
       border: none;
+
       border-radius: 14px;
+
       background: #0b1220;
+
       color: white;
+
       font-size: 16px;
+
       margin-bottom: 12px;
+
       outline: none;
+
     }
 
     .btn {
+
       width: 100%;
+
       border: none;
+
       border-radius: 14px;
+
       padding: 14px;
+
       color: white;
+
       font-size: 15px;
+
       font-weight: bold;
+
       cursor: pointer;
+
     }
 
     .btn-small {
+
       width: auto;
+
       padding: 10px 12px;
+
       font-size: 13px;
+
       border-radius: 10px;
+
     }
 
     .btn-purple { background: linear-gradient(180deg, #a855f7, #7c3aed); }
+
     .btn-blue { background: linear-gradient(180deg, #3b82f6, #2563eb); }
+
     .btn-green { background: linear-gradient(180deg, #22c55e, #16a34a); }
+
     .btn-yellow { background: linear-gradient(180deg, #f59e0b, #d97706); }
+
     .btn-red { background: linear-gradient(180deg, #ef4444, #dc2626); }
+
     .btn-pink { background: linear-gradient(180deg, #ec4899, #db2777); }
+
     .btn-gray { background: linear-gradient(180deg, #64748b, #475569); }
 
     .small {
+
       font-size: 13px;
+
       line-height: 1.58;
+
       opacity: 0.88;
+
     }
 
     .login-logo {
+
       width: 108px;
+
       height: 108px;
+
       border-radius: 50%;
+
       margin: 18px auto 14px;
+
       display: flex;
+
       align-items: center;
+
       justify-content: center;
+
       background: radial-gradient(circle, #d8b4fe, #7c3aed);
+
       box-shadow: 0 0 32px rgba(124, 58, 237, 0.68);
+
       overflow: hidden;
+
       font-size: 32px;
+
       font-weight: bold;
+
     }
 
     .login-logo img {
+
       width: 76%;
+
       height: 76%;
+
       object-fit: contain;
+
     }
 
     .login-title {
+
       text-align: center;
+
       font-size: 28px;
+
       font-weight: bold;
+
       margin-bottom: 6px;
+
     }
 
     .login-sub {
+
       text-align: center;
+
       opacity: 0.76;
+
       margin-bottom: 18px;
+
     }
 
     .page-title {
+
       text-align: center;
+
       font-size: 18px;
+
       font-weight: bold;
-      margin-top: 6px;
+            margin-top: 6px;
       margin-bottom: 3px;
     }
 
@@ -257,7 +395,7 @@
       border: 4px solid rgba(255,255,255,0.16);
       box-shadow:
         0 0 0 8px rgba(168,85,247,0.06),
-        0 0 35px rgba(124,58,237,0.62),
+                0 0 35px rgba(124,58,237,0.62),
         inset 0 0 22px rgba(255,255,255,0.14);
       cursor: pointer;
       user-select: none;
@@ -337,7 +475,7 @@
 
     .achievement-item-title,
     .shop-item-title,
-    .bonus-item-title,
+        .bonus-item-title,
     .profile-item-title {
       font-size: 14px;
       font-weight: bold;
@@ -362,12 +500,12 @@
 
     .swipe-track {
       display: flex;
-      width: 200%;
+      width: 300%;
       transition: transform 0.28s ease;
     }
 
     .swipe-page {
-      width: 50%;
+      width: 33.333333%;
       flex-shrink: 0;
     }
 
@@ -414,10 +552,7 @@
       background: linear-gradient(180deg, #d7dde7 0%, #aab4c4 100%);
       border-radius: 22px;
       padding: 10px;
-      box-shadow: inset 0 0 10px rgba(255,255,255,0.2), 0 6px 18px rgba(0,0,0,0.22);
-    }
-
-    .crypto-machine.locked {
+      box-shadow: inset 0 0 10px rgba(255,255,255,0.2), 0 6px 18px rgba(    .crypto-machine.locked {
       filter: grayscale(0.55);
       opacity: 0.72;
     }
@@ -497,7 +632,7 @@
       font-weight: bold;
       line-height: 1.1;
       margin-bottom: 6px;
-    }
+          }
 
     .crypto-desc-small {
       font-size: 12px;
@@ -577,8 +712,7 @@
     .panel.active {
       display: block;
     }
-
-    .shop-tabs {
+        .shop-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
@@ -657,7 +791,7 @@
 
     .nav {
       position: fixed;
-      bottom: 0;
+            bottom: 0;
       width: 100%;
       max-width: 430px;
       background: rgba(12, 18, 34, 0.96);
@@ -737,7 +871,7 @@
       width: 52px;
       height: 52px;
       border-radius: 50%;
-      display: flex;
+            display: flex;
       align-items: center;
       justify-content: center;
       font-size: 28px;
@@ -816,78 +950,7 @@
       font-size: 11px;
       opacity: 0.75;
       margin-top: 2px;
-    }
-
-    .pig-item-price {
-      font-size: 13px;
-      font-weight: bold;
-      white-space: nowrap;
-    }
-
-    .pig-item-stats {
-      font-size: 12px;
-      opacity: 0.9;
-      line-height: 1.55;
-      margin-bottom: 8px;
-    }
-
-    .pig-item-progress {
-      width: 100%;
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.08);
-      overflow: hidden;
-      margin-bottom: 10px;
-    }
-
-    .pig-item-progress-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    .pig-item-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .pig-item-actions .btn-small {
-      flex: 1;
-      min-width: 110px;
-    }
-
-    .mission-done {
-      opacity: 0.7;
-    }
-  </style>
-</head>
-<body>
-  <div class="app-shell">
-    <div class="topbar">
-      <div class="topbar-title">Crypto Miner Empire</div>
-      <div class="topbar-sub">miniaplikace</div>
-    </div>
-
-    <div class="screen active" id="loginScreen">
-      <div class="screen-inner">
-        <div class="login-logo">
-          <img src="logo.png" alt="Logo" onerror="this.style.display='none';document.getElementById('loginFallback').style.display='block';">
-          <span id="loginFallback">CM</span>
-        </div>
-
-        <div class="login-title">Crypto Miner Empire</div>
-        <div class="login-sub">Přihlášení</div>
-
-        <div class="card">
-          <label class="label">Jméno hráče</label>
-          <input class="input" id="playerNameInput" placeholder="Zadej jméno hráče" />
-          <button class="btn btn-purple" id="startGameBtn">Vstoupit do hry</button>
-          <div class="small" style="margin-top: 12px;">
-            Tato hra je zatím testovací verze. Některé funkce jsou pouze herní simulace.
-          </div>
-        </div>
-      </div>
+    }      </div>
     </div>
 
     <div class="screen" id="homeScreen">
@@ -896,7 +959,7 @@
           <div class="swipe-page">
             <div class="screen-inner">
               <div class="page-title">Crypto Miner Empire</div>
-              <div class="page-sub">klikací těžba</div>
+              <div class="page-sub">klikací těžba • stránka 1/3</div>
 
               <div class="pig-open-wrap">
                 <button class="pig-open-btn" id="openPigListBtn" title="Prasátka">🐷</button>
@@ -945,7 +1008,7 @@
           <div class="swipe-page">
             <div class="screen-inner">
               <div class="page-title">Kryptoměny</div>
-              <div class="page-sub">manager styl</div>
+              <div class="page-sub">manager styl • stránka 2/3</div>
 
               <div class="crypto-summary">
                 <div class="crypto-summary-box">
@@ -959,6 +1022,38 @@
               </div>
 
               <div class="crypto-board" id="cryptoBoard"></div>
+              <div class="swipe-indicator">Přejeď doleva pro Auto Global →</div>
+            </div>
+          </div>
+
+          <div class="swipe-page">
+            <div class="screen-inner">
+              <div class="page-title">Auto Global</div>
+              <div class="page-sub">Vozový park a automatický příjem • stránka 3/3</div>
+                  <div class="global-stat-grid">
+                <div class="global-stat"><div class="global-stat-label">Příjem za hodinu</div><div class="global-stat-value" id="globalIncomeHourly">0</div></div>
+                <div class="global-stat"><div class="global-stat-label">Vozidla v garáži</div><div class="global-stat-value" id="globalGarageCount">0/5</div></div>
+                <div class="global-stat"><div class="global-stat-label">Úroveň příjmu</div><div class="global-stat-value" id="globalIncomeLevel">x1</div></div>
+                <div class="global-stat"><div class="global-stat-label">Reklamní boost</div><div class="global-stat-value" style="font-size:13px" id="globalBoostStatus">Neaktivní</div></div>
+              </div>
+              <div class="card">
+                <div class="achievement-title">Vylepšení příjmu</div>
+                <div class="small">Zvyšuje hodinový výnos celého vozového parku.</div>
+                <button class="btn btn-green" onclick="upgradeGlobalIncome()" style="margin-top:9px">Vylepšit za <span id="globalUpgradeCost">2 500</span> Coins</button>
+                <button class="btn btn-yellow" onclick="activateGlobalBoost()" style="margin-top:8px">Reklama: +100 % výnosu na 6 hodin</button>
+              </div>
+              <div class="card"><div class="achievement-title">Moje garáž</div><div id="globalVehicleList"></div></div>
+              <div class="card">
+                <div class="achievement-title">Rozšíření garáže</div>
+                <div class="small">Výchozí kapacita je 5 vozidel.</div>
+                <div class="global-actions" style="margin-top:9px">
+                  <button class="btn btn-blue" onclick="expandGlobalGarage(5,17500)">+5 míst • <span id="globalExpand5Cost">17 500</span></button>
+                  <button class="btn btn-blue" onclick="expandGlobalGarage(10,50000)">+10 míst • <span id="globalExpand10Cost">50 000</span></button>
+                </div>
+                <button class="btn btn-purple" style="margin-top:8px" onclick="expandGlobalGarage(20,140000)">+20 míst • <span id="globalExpand20Cost">140 000</span></button>
+              </div>
+              <div class="card"><div class="achievement-title">Autopark – nákup vozidel</div><div id="globalVehicleShop"></div></div>
+              <div class="swipe-indicator">← Přejeď zpět na kryptoměny</div>
             </div>
           </div>
         </div>
@@ -1015,7 +1110,7 @@
               <div class="shop-item-title">VIP x2 income na 10s</div>
               <div class="shop-item-desc">Krátký silný boost pro klikací část i kryptoměny.</div>
               <button class="btn btn-gray" id="buyVipBoostBtn">Koupit za 10 VIP Credits</button>
-            </div>
+                </div>
 
             <div class="shop-item">
               <div class="shop-item-title">+100 energy cap bonus</div>
@@ -1095,7 +1190,7 @@
             <div class="bonus-item-desc">Vyžaduje 100 000 Coins. Začneš znovu, ale silnější.</div>
             <button class="btn btn-purple" id="rebirthBtn">Rebirth</button>
           </div>
-        </div>
+            </div>
       </div>
     </div>
 
@@ -1128,7 +1223,7 @@
             <div class="payment-chip">WALLET</div>
           </div>
 
-          <div class="status" id="withdrawStatus">Zatím žádná žádost.</div>
+          <div class="status" id="withdrawStatus">Zatím žádná žádost. Pozor: výběr je pouze lokální simulace; skutečné peníze nelze touto verzí odeslat.</div>
         </div>
       </div>
     </div>
@@ -1163,6 +1258,9 @@
             </div>
           </div>
 
+          <div class="profile-item" style="margin-top:12px"><div class="profile-item-title">Hráčská tabulka</div><div class="profile-item-desc" id="localLeaderboard">Tato verze zobrazuje pouze statistiky uložené v tomto zařízení. Globální žebříček vyžaduje server.</div></div>
+          <div class="profile-item"><div class="profile-item-title">Podpora</div><div class="profile-item-desc">Kontakt a herní účet budou propojeny po nastavení oficiálního Telegram bota.</div><button class="btn btn-blue" onclick="window.open('https://t.me/cryptominerempire_bot','_blank')">Otevřít Telegram</button></div>
+          <div class="global-note">Upozornění: účty, globální profily, globální žebříček, bezpečný převod utracených Coins na účet správce, skutečné platby a skutečné výběry vyžadují server a platební integraci. Tato samostatná HTML verze je lokální herní prototyp.</div>
           <button class="btn btn-gray" id="changeNameBtn" style="margin-top: 12px;">Změnit jméno</button>
           <button class="btn btn-gray" id="logoutBtn" style="margin-top: 10px;">Odhlásit</button>
           <button class="btn btn-red" id="resetBtn" style="margin-top: 10px;">Smazat všechna data</button>
@@ -1172,7 +1270,7 @@
 
     <div class="nav hidden" id="bottomNav">
       <button class="active" data-target="home">Domů</button>
-      <button data-target="shop">Shop</button>
+          <button data-target="shop">Shop</button>
       <button data-target="bonus">Bonus</button>
       <button data-target="withdraw">Výběr</button>
       <button data-target="profile">Profil</button>
@@ -1198,26 +1296,7 @@
     </div>
   </div>
 
-  <div class="pig-modal-backdrop" id="offlineModalBackdrop">
-    <div class="pig-modal">
-      <div class="pig-modal-head">
-        <div class="pig-modal-icon pig-premium">⛏️</div>
-        <div>
-          <div class="pig-modal-title">Offline odměna</div>
-          <div class="pig-modal-sub">Vydělal jsi i bez hraní</div>
-        </div>
-      </div>
 
-      <div class="card" style="margin-bottom: 10px;">
-        <div class="small" id="offlineRewardText">Byl jsi pryč a něco jsi vydělal.</div>
-      </div>
-
-      <div class="pig-item-actions">
-        <button class="btn btn-small btn-green" id="claimOfflineBtn">Vybrat</button>
-        <button class="btn btn-small btn-yellow" id="claimOfflineDoubleBtn">2x za reklamu</button>
-      </div>
-    </div>
-  </div>
 
   <script>
     const SAVE_KEY = "crypto_miner_empire_no_ref_big_ui_v5";
@@ -1255,8 +1334,6 @@
     let lastDailyClaim = 0;
     let totalClicks = 0;
 
-    let pendingOfflineCoins = 0;
-    let lastActiveTime = Date.now();
 
     let dailyMissionDate = "";
     let missionAdsWatched = 0;
@@ -1269,6 +1346,20 @@
 
     let adRunning = false;
     let adCooldown = false;
+
+    // Auto Global: lokální herní stav. Pro skutečné účty a bezpečné transakce je nutný server.
+    let globalIncomeLevel = 1;
+    let globalIncomeUpgradeCost = 2500;
+        let garageCapacity = 5;
+    let globalBoostUntil = 0;
+    let globalVehicles = [];
+    const vehicleCatalog = [
+      { id: "scooter", name: "Kurýrní skútr", cost: 1500, hourly: 90, icon: "🛵" },
+      { id: "car", name: "Městské auto", cost: 6500, hourly: 360, icon: "🚗" },
+      { id: "van", name: "Dodávka", cost: 18000, hourly: 950, icon: "🚐" },
+      { id: "truck", name: "Nákladní vůz", cost: 55000, hourly: 2900, icon: "🚚" },
+      { id: "supercar", name: "Sportovní vůz", cost: 140000, hourly: 8500, icon: "🏎️" }
+    ];
 
     const SHARE_LINK = "https://t.me/cryptominerempire_bot?startapp=start";
 
@@ -1286,7 +1377,7 @@
       },
       standard: {
         name: "Standard",
-        priceCzk: 129,
+        priceCzk: 69,
         purchased: false,
         fill: 0,
         fillRate: 0.04,
@@ -1297,7 +1388,7 @@
       },
       premium: {
         name: "Premium",
-        priceCzk: 299,
+        priceCzk: 119,
         purchased: false,
         fill: 0,
         fillRate: 0.02,
@@ -1324,7 +1415,10 @@
       { key: "ltc", name: "LTC", icon: "Ł", unlocked: false, condition: "50 000 Coins", type: "coins", req: 50000, amount: 0, rate: 10, upgradeLevel: 1, upgradeCost: 9800, goal: 300 },
       { key: "xmr", name: "XMR", icon: "ɱ", unlocked: false, condition: "Level 20", type: "level", req: 20, amount: 0, rate: 12, upgradeLevel: 1, upgradeCost: 12500, goal: 350 },
       { key: "shib", name: "SHIB", icon: "犬", unlocked: false, condition: "1000 kliknutí", type: "clicks", req: 1000, amount: 0, rate: 11, upgradeLevel: 1, upgradeCost: 15000, goal: 330 },
-      { key: "matic", name: "MATIC", icon: "M", unlocked: false, condition: "75 000 Coins", type: "coins", req: 75000, amount: 0, rate: 13, upgradeLevel: 1, upgradeCost: 18000, goal: 360 }
+      { key: "matic", name: "MATIC", icon: "M", unlocked: false, condition: "75 000 Coins", type: "coins", req: 75000, amount: 0, rate: 13, upgradeLevel: 1, upgradeCost: 18000, goal: 360 },
+      { key: "bch", name: "BCH", icon: "Ƀ", unlocked: false, condition: "Level 23", type: "level", req: 23, amount: 0, rate: 14, upgradeLevel: 1, upgradeCost: 24000, goal: 380 },
+      { key: "etc", name: "ETC", icon: "Ξ", unlocked: false, condition: "100 000 Coins", type: "coins", req: 100000, amount: 0, rate: 15, upgradeLevel: 1, upgradeCost: 30000, goal: 400 },
+      { key: "atom", name: "ATOM", icon: "⚛", unlocked: false, condition: "Level 26", type: "level", req: 26, amount: 0, rate: 17, upgradeLevel: 1, upgradeCost: 40000, goal: 420 }
     ];
 
     function getDefaultCryptoConfig() {
@@ -1336,7 +1430,7 @@
         sol: { unlocked: false, rate: 4, cost: 900 },
         xrp: { unlocked: false, rate: 3, cost: 1200 },
         ada: { unlocked: false, rate: 4, cost: 1600 },
-        trx: { unlocked: false, rate: 5, cost: 2200 },
+                      trx: { unlocked: false, rate: 5, cost: 2200 },
         avax: { unlocked: false, rate: 6, cost: 3000 },
         dot: { unlocked: false, rate: 7, cost: 4200 },
         link: { unlocked: false, rate: 8, cost: 5600 },
@@ -1344,7 +1438,10 @@
         ltc: { unlocked: false, rate: 10, cost: 9800 },
         xmr: { unlocked: false, rate: 12, cost: 12500 },
         shib: { unlocked: false, rate: 11, cost: 15000 },
-        matic: { unlocked: false, rate: 13, cost: 18000 }
+        matic: { unlocked: false, rate: 13, cost: 18000 },
+        bch: { unlocked: false, rate: 14, cost: 24000 },
+        etc: { unlocked: false, rate: 15, cost: 30000 },
+        atom: { unlocked: false, rate: 17, cost: 40000 }
       };
     }
 
@@ -1374,8 +1471,6 @@
       lastDailyClaim = 0;
       totalClicks = 0;
 
-      pendingOfflineCoins = 0;
-      lastActiveTime = Date.now();
 
       dailyMissionDate = "";
       missionAdsWatched = 0;
@@ -1415,9 +1510,7 @@
       if (withdrawAccountInput) withdrawAccountInput.value = "";
       if (withdrawAmountInput) withdrawAmountInput.value = "";
       if (withdrawStatus) withdrawStatus.textContent = "Zatím žádná žádost.";
-
-      closePigModal();
-      closeOfflineModal();
+            closePigModal();
 
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       document.getElementById("loginScreen").classList.add("active");
@@ -1443,10 +1536,10 @@
         clickValue, baseCoinsPerSec, energy, maxEnergy, energyCapBonus,
         boostUntil, vipBoostUntil, buyClickCost, buyCpsCost, buyEnergyCost, buyDiamondCost,
         totalClicks, lastDailyClaim,
-        pendingOfflineCoins, lastActiveTime,
         dailyMissionDate, missionAdsWatched, missionClicksDone, missionCoinsEarned,
         missionAdsClaimed, missionClicksClaimed, missionCoinsClaimed,
         piggies,
+        globalIncomeLevel, globalIncomeUpgradeCost, garageCapacity, globalBoostUntil, globalVehicles,
         cryptos: cryptoData.map(c => ({
           key: c.key,
           unlocked: c.unlocked,
@@ -1492,17 +1585,21 @@
         totalClicks = data.totalClicks ?? totalClicks;
         lastDailyClaim = data.lastDailyClaim ?? lastDailyClaim;
 
-        pendingOfflineCoins = data.pendingOfflineCoins ?? pendingOfflineCoins;
-        lastActiveTime = data.lastActiveTime ?? lastActiveTime;
 
         dailyMissionDate = data.dailyMissionDate ?? dailyMissionDate;
         missionAdsWatched = data.missionAdsWatched ?? missionAdsWatched;
         missionClicksDone = data.missionClicksDone ?? missionClicksDone;
-        missionCoinsEarned = data.missionCoinsEarned ?? missionCoinsEarned;
+                missionCoinsEarned = data.missionCoinsEarned ?? missionCoinsEarned;
 
         missionAdsClaimed = data.missionAdsClaimed ?? missionAdsClaimed;
         missionClicksClaimed = data.missionClicksClaimed ?? missionClicksClaimed;
         missionCoinsClaimed = data.missionCoinsClaimed ?? missionCoinsClaimed;
+
+        globalIncomeLevel = Number(data.globalIncomeLevel ?? globalIncomeLevel);
+        globalIncomeUpgradeCost = Number(data.globalIncomeUpgradeCost ?? globalIncomeUpgradeCost);
+        garageCapacity = Math.max(5, Number(data.garageCapacity ?? garageCapacity));
+        globalBoostUntil = Number(data.globalBoostUntil ?? 0);
+        globalVehicles = Array.isArray(data.globalVehicles) ? data.globalVehicles : [];
 
         if (data.piggies) {
           Object.keys(piggies).forEach(key => {
@@ -1572,7 +1669,7 @@
 
     function getBoostMultiplier() {
       return Date.now() < boostUntil ? 2 : 1;
-    }
+          }
 
     function getVipMultiplier() {
       return Date.now() < vipBoostUntil ? 2 : 1;
@@ -1652,7 +1749,7 @@
         if (c.type === "coins" && coins >= c.req) canUnlock = true;
 
         if (canUnlock) {
-          c.unlocked = true;
+                    c.unlocked = true;
           saveGame();
         }
 
@@ -1732,7 +1829,7 @@
       box.innerHTML = Object.keys(piggies).map(key => {
         const p = piggies[key];
         const percent = Math.min(100, (p.fill / p.capacity) * 100);
-        return `
+                return `
           <div class="pig-item">
             <div class="pig-item-top">
               <div class="pig-item-left">
@@ -1775,10 +1872,6 @@
       document.getElementById("pigModalBackdrop").classList.remove("active");
     }
 
-    function closeOfflineModal() {
-      document.getElementById("offlineModalBackdrop").classList.remove("active");
-    }
-
     function buyPiggy(key) {
       const p = piggies[key];
       if (!p) return;
@@ -1808,6 +1901,62 @@
     }
     window.collectPiggy = collectPiggy;
 
+    function getGlobalBaseHourly() {
+      return globalVehicles.reduce((sum, v) => sum + (Number(v.hourly) || 0), 0) * globalIncomeLevel;
+    }
+
+    function getGlobalHourly() {
+      return Math.floor(getGlobalBaseHourly() * (Date.now() < globalBoostUntil ? 2 : 1));
+    }
+          function renderAutoGlobal() {
+      const list = document.getElementById("globalVehicleList");
+      if (!list) return;
+      document.getElementById("globalIncomeHourly").textContent = getGlobalHourly().toLocaleString("cs-CZ");
+      document.getElementById("globalGarageCount").textContent = `${globalVehicles.length}/${garageCapacity}`;
+      document.getElementById("globalIncomeLevel").textContent = `x${globalIncomeLevel}`;
+      document.getElementById("globalUpgradeCost").textContent = globalIncomeUpgradeCost.toLocaleString("cs-CZ");
+      document.getElementById("globalBoostStatus").textContent = Date.now() < globalBoostUntil ? `Aktivní ještě ${Math.ceil((globalBoostUntil-Date.now())/60000)} min` : "Neaktivní";
+      list.innerHTML = globalVehicles.length ? globalVehicles.map((v, i) => `<div class="global-vehicle"><b>${v.icon || "🚘"} ${v.name}</b><div class="small">Výnos: ${(Number(v.hourly)||0).toLocaleString("cs-CZ")} Coins/h</div><div class="small">Vozidlo ${i+1}</div></div>`).join("") : '<div class="small">Zatím nemáš žádné vozidlo. Kup první vozidlo níže.</div>';
+      const shop = document.getElementById("globalVehicleShop");
+      if (shop) shop.innerHTML = vehicleCatalog.map(v => `<div class="global-vehicle"><b>${v.icon} ${v.name}</b><div class="small">Cena: ${v.cost.toLocaleString("cs-CZ")} Coins • Výnos: ${v.hourly.toLocaleString("cs-CZ")} Coins/h</div><button class="btn btn-blue" style="margin-top:8px" onclick="buyGlobalVehicle('${v.id}')" ${globalVehicles.length >= garageCapacity || coins < v.cost ? "disabled" : ""}>Koupit vozidlo</button></div>`).join("");
+      document.getElementById("globalExpand5Cost").textContent = "17 500";
+      document.getElementById("globalExpand10Cost").textContent = "50 000";
+      document.getElementById("globalExpand20Cost").textContent = "140 000";
+    }
+
+    function buyGlobalVehicle(id) {
+      const v = vehicleCatalog.find(x => x.id === id);
+      if (!v) return;
+      if (globalVehicles.length >= garageCapacity) return alert("Garáž je plná. Nejdřív rozšiř kapacitu.");
+      if (coins < v.cost) return alert("Nemáš dost Coins.");
+      coins -= v.cost;
+      globalVehicles.push({ ...v });
+      updateUI(); saveGame();
+    }
+    window.buyGlobalVehicle = buyGlobalVehicle;
+
+    function expandGlobalGarage(extra, cost) {
+      if (coins < cost) return alert("Nemáš dost Coins.");
+      coins -= cost; garageCapacity += extra; updateUI(); saveGame();
+    }
+    window.expandGlobalGarage = expandGlobalGarage;
+
+    function upgradeGlobalIncome() {
+      if (coins < globalIncomeUpgradeCost) return alert("Nemáš dost Coins.");
+      coins -= globalIncomeUpgradeCost; globalIncomeLevel += 1;
+      globalIncomeUpgradeCost = Math.floor(globalIncomeUpgradeCost * 1.85);
+      updateUI(); saveGame();
+    }
+    window.upgradeGlobalIncome = upgradeGlobalIncome;
+
+    function activateGlobalBoost() {
+      if (typeof show_10860315 !== "function") return alert("Reklama není dostupná.");
+      show_10860315().then(() => {
+        globalBoostUntil = Date.now() + 6 * 60 * 60 * 1000;
+        updateUI(); saveGame(); alert("Auto Global výnos je zdvojnásoben na 6 hodin.");
+      }).catch(() => alert("Reklama nebyla dokončena."));
+    }
+
     function updateUI() {
       updateLevel();
       tryUnlockCryptos();
@@ -1834,15 +1983,18 @@
       document.getElementById("profileCryptosText").textContent =
         cryptoData.filter(c => c.unlocked).map(c => c.name).join(", ");
       document.getElementById("shareLinkText").textContent = SHARE_LINK;
+      const leaderboard = document.getElementById("localLeaderboard");
+      if (leaderboard) leaderboard.textContent = `${playerName} • Level ${level} • ${Math.floor(coins).toLocaleString("cs-CZ")} Coins (lokální záznam; není globální žebříček)`;
 
       document.getElementById("totalCryptoMined").textContent =
         Math.floor(cryptoData.reduce((sum, c) => sum + c.amount, 0)).toLocaleString("cs-CZ");
-      document.getElementById("totalCryptoPerSec").textContent =
+                document.getElementById("totalCryptoPerSec").textContent =
         getCryptoCoinsPerSec().toLocaleString("cs-CZ");
 
       renderAchievements();
       renderCryptoBoard();
       renderDailyMissions();
+      renderAutoGlobal();
     }
 
     function mine() {
@@ -1916,7 +2068,7 @@
       const left = getAdCooldownLeft(cfg.key, cfg.seconds);
       if (left > 0) {
         alert(`Tahle reklama půjde znovu za ${left} s.`);
-        return;
+                return;
       }
 
       adRunning = true;
@@ -1976,46 +2128,6 @@
         });
     }
 
-    function checkOfflineEarnings() {
-      const now = Date.now();
-      const secondsAway = Math.floor((now - lastActiveTime) / 1000);
-
-      if (secondsAway < 30) {
-        lastActiveTime = now;
-        saveGame();
-        return;
-      }
-
-      const cappedSeconds = Math.min(secondsAway, 8 * 60 * 60);
-      pendingOfflineCoins = Math.floor(getTotalCoinsPerSec() * cappedSeconds);
-
-      if (pendingOfflineCoins > 0) {
-        const text = document.getElementById("offlineRewardText");
-        if (text) {
-          const mins = Math.floor(cappedSeconds / 60);
-          text.textContent = `Byl jsi pryč ${mins} minut a vydělal jsi ${pendingOfflineCoins.toLocaleString("cs-CZ")} Coins.`;
-        }
-        document.getElementById("offlineModalBackdrop").classList.add("active");
-      }
-
-      lastActiveTime = now;
-      saveGame();
-    }
-
-    function claimOfflineReward(multiplier = 1) {
-      if (pendingOfflineCoins <= 0) {
-        closeOfflineModal();
-        return;
-      }
-
-      const reward = pendingOfflineCoins * multiplier;
-      coins += reward;
-      missionCoinsEarned += reward;
-      pendingOfflineCoins = 0;
-      updateUI();
-      saveGame();
-      closeOfflineModal();
-    }
 
     document.getElementById("startGameBtn").addEventListener("click", () => {
       const input = document.getElementById("playerNameInput").value.trim();
@@ -2036,8 +2148,7 @@
     document.querySelectorAll(".nav button").forEach(btn => {
       btn.addEventListener("click", () => setMainScreen(btn.dataset.target));
     });
-
-    document.querySelectorAll(".shop-tab").forEach(tab => {
+                document.querySelectorAll(".shop-tab").forEach(tab => {
       tab.addEventListener("click", () => switchShopGroup(tab.dataset.group));
     });
 
@@ -2116,7 +2227,7 @@
     document.getElementById("buyVipDiamondsBtn").addEventListener("click", () => {
       if (vipCredits < 8) return alert("Nemáš dost VIP Credits.");
       vipCredits -= 8;
-      diamonds += 10;
+            diamonds += 10;
       updateUI();
       saveGame();
     });
@@ -2173,26 +2284,6 @@
       alert("Získal jsi +2 VIP Credits za denní misi.");
     });
 
-    document.getElementById("claimOfflineBtn").addEventListener("click", () => {
-      claimOfflineReward(1);
-    });
-
-    document.getElementById("claimOfflineDoubleBtn").addEventListener("click", () => {
-      if (typeof show_10860315 !== "function") {
-        alert("Reklama není dostupná.");
-        return;
-      }
-
-      show_10860315()
-        .then(() => {
-          missionAdsWatched += 1;
-          claimOfflineReward(2);
-        })
-        .catch(() => {
-          alert("Reklama nebyla dokončena.");
-        });
-    });
-
     document.getElementById("dailyBonusBtn").addEventListener("click", () => {
       const now = Date.now();
       const oneDay = 24 * 60 * 60 * 1000;
@@ -2216,7 +2307,7 @@
       }
 
       prestige += 1;
-      coins = 0;
+            coins = 0;
       diamonds = 0;
       vipCredits = 0;
       level = 1;
@@ -2238,7 +2329,6 @@
       missionAdsClaimed = false;
       missionClicksClaimed = false;
       missionCoinsClaimed = false;
-      pendingOfflineCoins = 0;
 
       Object.keys(piggies).forEach(key => {
         piggies[key].fill = 0;
@@ -2289,7 +2379,7 @@
       const finalCzk = finalCrypto * 0.16;
       coins -= amount;
       status.textContent =
-        `Žádost přijata pro ${name} na účet ${account}. Po odečtení 10 % zbývá ${finalCrypto.toFixed(0)} crypto, což je přibližně ${finalCzk.toFixed(2)} Kč.`;
+        `Lokální simulace žádosti pro ${name}: po odečtení 10 % by zbývalo ${finalCrypto.toFixed(0)} crypto (přibližně ${finalCzk.toFixed(2)} Kč). Žádost nebyla odeslána a peníze nebyly převedeny.`;
       updateUI();
       saveGame();
     });
@@ -2297,7 +2387,7 @@
     document.getElementById("copyShareBtn").addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(SHARE_LINK);
-        alert("Odkaz zkopírován.");
+                alert("Odkaz zkopírován.");
       } catch {
         alert("Kopírování se nepovedlo.");
       }
@@ -2312,7 +2402,6 @@
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
-      lastActiveTime = Date.now();
       saveGame();
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       document.getElementById("loginScreen").classList.add("active");
@@ -2347,9 +2436,11 @@
           !document.getElementById("withdrawScreen").classList.contains("active") &&
           !document.getElementById("profileScreen").classList.contains("active")) return;
 
+      if (document.hidden) return;
       const clickSideGain = getClickCoinsPerSec();
       const cryptoSideGain = getCryptoCoinsPerSec();
-      const totalGain = clickSideGain + cryptoSideGain;
+      const globalSideGain = getGlobalHourly() / 3600;
+      const totalGain = clickSideGain + cryptoSideGain + globalSideGain;
 
       coins += totalGain;
       missionCoinsEarned += totalGain;
@@ -2365,7 +2456,7 @@
     }, 1000);
 
     setInterval(() => {
-      if (energy < maxEnergy) {
+      if (!document.hidden && energy < maxEnergy) {
         energy += 1;
         updateUI();
         saveGame();
@@ -2376,11 +2467,11 @@
     const swipeWrap = document.getElementById("swipeWrap");
     const swipeTrack = document.getElementById("swipeTrack");
     let startX = 0;
-    let deltaX = 0;
+            let deltaX = 0;
 
     function setSwipePage(index) {
-      currentPage = Math.max(0, Math.min(1, index));
-      swipeTrack.style.transform = `translateX(-${currentPage * 50}%)`;
+      currentPage = Math.max(0, Math.min(2, index));
+      swipeTrack.style.transform = `translateX(-${currentPage * 33.333333}%)`;
     }
 
     swipeWrap.addEventListener("touchstart", e => {
@@ -2393,21 +2484,12 @@
     }, { passive: true });
 
     swipeWrap.addEventListener("touchend", () => {
-      if (deltaX < -50) setSwipePage(1);
-      else if (deltaX > 50) setSwipePage(0);
+      if (deltaX < -50) setSwipePage(currentPage + 1);
+      else if (deltaX > 50) setSwipePage(currentPage - 1);
     });
 
-    window.addEventListener("beforeunload", () => {
-      lastActiveTime = Date.now();
-      saveGame();
-    });
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        lastActiveTime = Date.now();
-        saveGame();
-      }
-    });
+    window.addEventListener("beforeunload", saveGame);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) saveGame(); });
 
     loadGame();
     updateUI();
@@ -2425,7 +2507,6 @@
       if (savedName) {
         playerName = savedName;
         showGameScreens();
-        checkOfflineEarnings();
       } else {
         document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
         document.getElementById("loginScreen").classList.add("active");
@@ -2434,51 +2515,4 @@
     });
   </script>
 </body>
-<audio id="bgMusic" loop></audio>
-
-<script>
-const songs = [
-  "Song1.mp3",
-  "Song2.mp3",
-  "Song3.mp3"
-];
-
-let currentSong = 0;
-let audio = document.getElementById("bgMusic");
-
-// zamíchání pořadí
-function shuffle(array) {
-  for (let i = array.length - 1; i > 0; i--) {
-    let j = Math.floor(Math.random() * (i + 1));
-    [array[i], array[j]] = [array[j], array[i]];
-  }
-}
-
-shuffle(songs);
-
-// přehrání první písničky
-function playMusic() {
-  audio.src = songs[currentSong];
-  audio.volume = 0.5;
-  audio.play().catch(() => {});
-}
-
-// další písnička
-audio.addEventListener("ended", () => {
-  currentSong++;
-  if (currentSong >= songs.length) {
-    currentSong = 0;
-    shuffle(songs);
-  }
-  audio.src = songs[currentSong];
-  audio.play();
-});
-
-// SPUŠTĚNÍ PO KLIKU (nutné kvůli mobilu)
-document.addEventListener("click", () => {
-  if (audio.paused) {
-    playMusic();
-  }
-}, { once: true });
-</script>
 </html>
