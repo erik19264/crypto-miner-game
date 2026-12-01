@@ -2393,7 +2393,7 @@
       const clickSideGain = getClickCoinsPerSec();
       const cryptoSideGain = getCryptoCoinsPerSec();
       const globalSideGain = getGlobalHourly() / 3600;
-      const totalGain = clickSideGain + cryptoSideGain + globalSideGain;
+      const totalGain = clickSideGain + globalSideGain;
 
       coins += totalGain;
       missionCoinsEarned += totalGain;
